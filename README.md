@@ -12,11 +12,24 @@ npm install
 npm start
 ```
 
-The server connects to `mongodb://127.0.0.1:27017` and uses the `lesson_store`
-database by default. Override these values with `MONGODB_URI`, `MONGODB_DATABASE`,
-and `PORT`. On the first successful start, ten lessons are inserted into the
-`lessons` collection, each with five available spaces. Orders are saved in the
-`orders` collection.
+On startup, the terminal reports whether the MongoDB connection succeeded.
+
+The database helper reads configuration from `config.env`, falling back to
+`.env`. Existing environment variables take precedence. Set `MONGODB_URI` to a
+complete connection string, or use these settings in `config.env`:
+
+```env
+MONGODB_PREFIX=mongodb+srv://
+MONGODB_USERNAME=your_username
+MONGODB_PASSWORD=your_password
+MONGODB_URL=@your-cluster.mongodb.net/
+MONGODB_DATABASE=Johann876
+```
+
+`MONGODB_URL` includes the `@` and host, along with any desired path or query
+parameters. The username and password are URL-encoded automatically. If both
+forms are set, `MONGODB_URI` takes precedence. The default database name is
+`Johann876`. Keep `config.env` private; it is ignored by Git.
 
 ## API
 
