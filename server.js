@@ -1,5 +1,14 @@
 require('dotenv').config({ path: './config.env' });
 require('dotenv').config();
+var express = require('express');
+var cors = require('cors');
+var app = express();
+app.use(cors());
+const port = process.env.PORT || 3000;
+app.listen(port, function() {
+    console.log("App started on port " + port)
+}
+);
 const { MongoClient } = require('mongodb');
 
 let client;
