@@ -40,5 +40,27 @@ parameters. The username and password are URL-encoded automatically. If both
 forms are set, `MONGODB_URI` takes precedence. The default database name is
 `Johann876`. Keep `config.env` private; it is ignored by Git.
 
-The server does not currently define any HTTP routes, so visiting its URL
-returns a 404 even when the service is running.
+## API
+
+- `GET /lessons` returns the documents in the `Lessons` collection as JSON.
+- `POST /orders` saves an order to the `orders` collection. Send JSON such as:
+
+  ```json
+  {
+    "name": "Jane Smith",
+    "phone": "07123456789",
+    "items": [{ "id": "0123456789abcdef01234567", "quantity": 2 }]
+  }
+  ```
+
+  Each `id` is the MongoDB `_id` of a lesson, and `quantity` is the number of
+  spaces ordered for that lesson. A successful response contains the order `id`.
+- `PUT /lessons/:id` updates lesson attributes using a JSON object. For example,
+  `{ "Space": 3 }` sets the remaining spaces to 3. Field names are case-sensitive;
+  the existing collection uses `Subject`, `Location`, `Price`, and `Space`.
+
+The order route does not update lesson spaces automatically. The frontend must
+send a separate PUT request for each lesson after submitting an order.
+
+The root URL does not currently have a route, so visiting it returns a 404
+even when the service is running.
