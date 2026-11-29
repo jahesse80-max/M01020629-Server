@@ -14,6 +14,15 @@ npm start
 
 On startup, the terminal reports whether the MongoDB connection succeeded.
 
+## Deploy on Render
+
+Create a Node web service connected to this repository. Use `npm install` as
+the build command and `npm start` as the start command. In the service's
+Environment settings, set `MONGODB_URI` to your MongoDB connection string and,
+optionally, `MONGODB_DATABASE` to the database name. Do not commit credentials.
+Render supplies `PORT` automatically. If deployment still fails, check the
+service's build and runtime logs for the reported error.
+
 The database helper reads configuration from `config.env`, falling back to
 `.env`. Existing environment variables take precedence. Set `MONGODB_URI` to a
 complete connection string, or use these settings in `config.env`:
@@ -31,14 +40,5 @@ parameters. The username and password are URL-encoded automatically. If both
 forms are set, `MONGODB_URI` takes precedence. The default database name is
 `Johann876`. Keep `config.env` private; it is ignored by Git.
 
-## API
-
-- `GET /lessons` returns all lessons.
-- `POST /orders` saves `{ "name", "phone", "lessonIDs", "space" }`.
-- `PUT /lessons/:id` updates any supported lesson attribute: `topic`, `location`,
-  `price`, `space`, or `image`.
-- `GET /images/<filename>` serves files from `public/images`; missing files
-  return a JSON 404 error.
-
-Every request is logged to the server console with its method, URL, status code,
-and response time.
+The server does not currently define any HTTP routes, so visiting its URL
+returns a 404 even when the service is running.

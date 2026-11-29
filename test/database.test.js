@@ -21,6 +21,9 @@ function runTest(config, code, direct = false) {
         const script = `
             const assert = require('node:assert/strict');
             const { MongoClient } = require(${JSON.stringify(mongodbPath)});
+            require(${JSON.stringify(require.resolve('express'))}).application.listen = function () {
+                return { close() {} };
+            };
             MongoClient.prototype.connect = async function () { return this; };
             MongoClient.prototype.db = function (name) { return { client: this, name }; };
             ${direct ? '' : `const { connectToDatabase } = require(${JSON.stringify(serverPath)});`}
@@ -88,4 +91,25 @@ test('reports connection failure when started directly', () => {
     `, true);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /Connection failed:.*Missing:/);
+});
+
+test('exits when startup has no database configuration', () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'server-start-test-'));
+    try {
+        const env = { ...process.env, DOTENV_CONFIG_QUIET: 'true', PORT: '0' };
+        for (const name of Object.keys(env)) {
+            if (name.startsWith('MONGODB_')) delete env[name];
+        }
+        const result = spawnSync(process.execPath, [serverPath], {
+            cwd: directory,
+            env,
+            encoding: 'utf8',
+            timeout: 5000
+        });
+        assert.ifError(result.error);
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /Connection failed:.*Missing:/);
+    } finally {
+        fs.rmSync(directory, { recursive: true, force: true });
+    }
 });

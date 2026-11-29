@@ -5,10 +5,6 @@ var cors = require('cors');
 var app = express();
 app.use(cors());
 const port = process.env.PORT || 3000;
-app.listen(port, function() {
-    console.log("App started on port " + port)
-}
-);
 const { MongoClient } = require('mongodb');
 
 let client;
@@ -36,11 +32,15 @@ async function connectToDatabase() {
 module.exports = { connectToDatabase };
 
 if (require.main === module) {
+    const server = app.listen(port, function() {
+        console.log("App started on port " + port)
+    });
     connectToDatabase().then(
         () => console.log('Connected to MongoDB'),
         (error) => {
             console.error('Connection failed:', error.message);
             process.exitCode = 1;
+            server.close();
         }
     );
 }
