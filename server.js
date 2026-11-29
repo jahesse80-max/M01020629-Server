@@ -2,9 +2,21 @@ require('dotenv').config({ path: './config.env' });
 require('dotenv').config();
 var express = require('express');
 var cors = require('cors');
+var path = require('path');
 var app = express();
+app.use(function(request, response, next) {
+    const requestPath = request.path;
+    response.on('finish', function() {
+        console.log(`${request.method} ${requestPath} ${response.statusCode}`);
+    });
+    next();
+});
 app.use(cors());
 app.use(express.json());
+app.use('/images', express.static(path.join(__dirname, 'public', 'images')));
+app.use('/images', function(request, response) {
+    response.status(404).json({ error: 'Image not found' });
+});
 const port = process.env.PORT || 3000;
 const { MongoClient, ObjectId } = require('mongodb');
 

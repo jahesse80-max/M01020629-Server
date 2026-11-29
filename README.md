@@ -42,6 +42,10 @@ forms are set, `MONGODB_URI` takes precedence. The default database name is
 
 ## API
 
+- Requests are logged with their method, path, and response status.
+- `GET /images/<filename>` serves an image from `public/images`. If the file
+  does not exist, the server returns a JSON 404 error. Add your own image files
+  to that folder before using their URLs in the frontend.
 - `GET /lessons` returns the documents in the `Lessons` collection as JSON.
 - `POST /orders` saves an order to the `orders` collection. Send JSON such as:
 
