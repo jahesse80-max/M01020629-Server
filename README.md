@@ -4,8 +4,7 @@ Johann Hesse
 
 # After-School Lessons
 
-This is my CST3144 coursework project. It lets users browse lessons and place
-orders.
+This is my CST3144 coursework project its a app that let's users book school lessons with a variety of lessons available and location and price included and ability to book lessons where available.
 
 ## Project links
 
